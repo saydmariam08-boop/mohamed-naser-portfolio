@@ -66,6 +66,7 @@
         var eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(target * eased);
         if (p < 1) requestAnimationFrame(step);
+        else el.classList.add('is-done');
       }
       requestAnimationFrame(step);
     });
@@ -77,6 +78,24 @@
       }, { threshold: 0.4 });
       counters.forEach(function (c) { cio.observe(c); });
     } else { runCounters(); }
+  }
+
+  /* ---------- scroll parallax (translate, so it stacks with tilt) ---------- */
+  var parEls = $$('[data-par]').map(function (el) {
+    return { el: el, sp: parseFloat(el.getAttribute('data-par')) || 0.05, top: 0, h: 0 };
+  });
+  function measurePar() {
+    parEls.forEach(function (o) { o.el.style.translate = '0 0'; });
+    parEls.forEach(function (o) {
+      var r = o.el.getBoundingClientRect();
+      o.top = r.top + (window.scrollY || doc.documentElement.scrollTop);
+      o.h = r.height;
+    });
+  }
+  if (parEls.length) {
+    measurePar();
+    window.addEventListener('resize', measurePar);
+    window.addEventListener('load', measurePar);
   }
 
   /* ---------- scroll: progress, nav, active link, parallax ---------- */
@@ -98,6 +117,13 @@
       a.classList.toggle('is-active', a.getAttribute('href') === '#' + current);
     });
 
+    if (motionOK) {
+      parEls.forEach(function (o) {
+        var mid = (o.top - y + o.h / 2) - window.innerHeight / 2;
+        var off = Math.max(-26, Math.min(26, mid * -o.sp));
+        o.el.style.translate = '0 ' + off.toFixed(2) + 'px';
+      });
+    }
     if (motionOK) {
       $$('[data-float]').forEach(function (el) {
         var r = el.getBoundingClientRect();
