@@ -64,7 +64,7 @@
     counters.forEach(function (el, idx) {
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
       if (!motionOK) { el.textContent = target; return; }
-      var delay = idx * 110, dur = 1500;
+      var delay = idx * 140, dur = 1900;
       var start = performance.now() + delay;
       function step(t) {
         if (t < start) { requestAnimationFrame(step); return; }
@@ -467,7 +467,7 @@
   /* ---------- 1. directional arrivals: hero choreography, then every
      section block alternating right / left as it comes into view ---------- */
   var hero = $('.hero');
-  var heroDelay = { eyebrow: 90, hero__media: 260, hero__role: 430, hero__lead: 510, hero__actions: 600, hero__facts: 690 };
+  var heroDelay = { eyebrow: 0, hero__media: 1100, hero__role: 900, hero__lead: 1080, hero__actions: 1500, hero__facts: 1700 };
 
   function placeArrivals() {
     $$('.hero, .section').forEach(function (sec) {
@@ -476,15 +476,15 @@
         el.dataset.mvdir = '1';
         var key = Object.keys(heroDelay).filter(function (k) { return el.classList.contains(k); })[0];
         el.style.setProperty('--dir', key === 'hero__media' ? -1 : (i % 2 === 0 ? 1 : -1));
-        el.style.setProperty('--sd', (key ? heroDelay[key] : Math.min(i * 90, 450)) + 'ms');
+        el.style.setProperty('--sd', (key ? heroDelay[key] : Math.min(i * 110, 550)) + 'ms');
       });
     });
     if (hero) {
       $$('.hero__title .line>span', hero).forEach(function (sp, i) {
-        sp.style.setProperty('--sd', (i * 120) + 'ms');
+        sp.style.setProperty('--sd', (i * 160) + 'ms');
       });
       $$('.hero .chip', hero).forEach(function (c, i) {
-        c.style.setProperty('--sd', (950 + i * 150) + 'ms');
+        c.style.setProperty('--sd', (2350 + i * 250) + 'ms');
       });
     }
   }
