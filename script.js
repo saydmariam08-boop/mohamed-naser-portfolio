@@ -56,17 +56,18 @@
   function runCounters() {
     if (counted || !counters.length) return;
     counted = true;
-    counters.forEach(function (el) {
+    counters.forEach(function (el, idx) {
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
       if (!motionOK) { el.textContent = target; return; }
-      var start = performance.now();
-      var dur = 1400;
+      var delay = idx * 110, dur = 1500;
+      var start = performance.now() + delay;
       function step(t) {
+        if (t < start) { requestAnimationFrame(step); return; }
         var p = Math.min((t - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
+        var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
         el.textContent = Math.round(target * eased);
         if (p < 1) requestAnimationFrame(step);
-        else el.classList.add('is-done');
+        else { el.textContent = target; el.classList.add('is-done'); }
       }
       requestAnimationFrame(step);
     });
@@ -427,5 +428,166 @@
       clearTimeout(dirTimer);
       dirTimer = setTimeout(function () { track.style.animationDirection = 'normal'; }, 900);
     }, { passive: true });
+  }
+})();
+
+/* ============================================================
+   MOTION LAYER — staged entrances, scroll-linked depth,
+   pointer reward, press feedback. Nothing here touches content,
+   colour, spacing or layout; it only moves what already exists.
+   ============================================================ */
+(function () {
+  'use strict';
+  var doc = document;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var on = !mq.matches;
+  var $ = function (s, c) { return (c || doc).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var hoverFine = window.matchMedia('(hover:hover)').matches;
+
+  mq.addEventListener && mq.addEventListener('change', function (e) {
+    on = !e.matches;
+    if (!on) resetMotion();
+  });
+
+  function resetMotion() {
+    $$('.section').forEach(function (s) {
+      s.style.removeProperty('--sp'); s.style.removeProperty('--spv');
+      s.style.removeProperty('--imgz');
+    });
+    var n = $('#nav'); if (n) n.classList.remove('is-hidden');
+  }
+
+  /* ---------- 1. staged hero entrance ---------- */
+  var hero = $('.hero');
+  if (hero) {
+    var staged = $$('.hero .reveal');
+    var order = ['eyebrow', 'hero__title', 'hero__role', 'hero__lead', 'hero__actions', 'hero__facts'];
+    var delays = [140, 0, 430, 500, 590, 680];
+    staged.forEach(function (el) {
+      var key = order.filter(function (k) { return el.classList.contains(k); })[0];
+      var d = delays[order.indexOf(key)];
+      el.style.setProperty('--sd', (key ? d : 520) + 'ms');
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { hero.classList.add('is-ready'); });
+    });
+    window.setTimeout(function () { hero.classList.add('is-ready'); }, 900);
+  }
+
+  /* ---------- 2. word-by-word headlines ---------- */
+  function wrapWords(el, ctr) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = doc.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(doc.createTextNode(' ')); return; }
+          var sp = doc.createElement('span');
+          sp.className = 'w';
+          sp.style.setProperty('--i', ctr.n++);
+          sp.textContent = w;
+          frag.appendChild(sp);
+        });
+        el.replaceChild(frag, n);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('w')) {
+        wrapWords(n, ctr);
+      }
+    });
+  }
+  $$('.section__title, .contact__title').forEach(function (el) {
+    if (el.dataset.wordsDone) return;
+    wrapWords(el, { n: 0 });
+    el.dataset.wordsDone = '1';
+  });
+
+  /* ---------- 3. scroll-linked depth ---------- */
+  var secs = $$('.section');
+  var nav = $('#nav');
+  var lastY = window.scrollY || 0, lastT = performance.now(), navHidden = false;
+  var track = $('#marquee');
+  var ticking = false;
+
+  function frame() {
+    ticking = false;
+    var y = window.scrollY || doc.documentElement.scrollTop;
+    var vh = window.innerHeight;
+    if (on) {
+      secs.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        s.style.setProperty('--sp', p.toFixed(3));
+        s.style.setProperty('--spv', (p * 2 - 1).toFixed(3));
+        s.style.setProperty('--imgz', (Math.abs(p * 2 - 1) * 0.035).toFixed(4));
+      });
+      /* nav steps aside while reading forward, returns on the way up */
+      if (nav && !doc.body.classList.contains('is-locked')) {
+        var dy = y - lastY;
+        if (y < 120) { if (navHidden) { nav.classList.remove('is-hidden'); navHidden = false; } }
+        else if (dy > 6 && !navHidden) { nav.classList.add('is-hidden'); navHidden = true; }
+        else if (dy < -6 && navHidden) { nav.classList.remove('is-hidden'); navHidden = false; }
+      }
+      /* marquee picks up speed with the scroll */
+      if (track) {
+        var now = performance.now();
+        var v = Math.abs(y - lastY) / Math.max(now - lastT, 16);
+        var dur = clamp(38 - v * 900, 14, 52);
+        track.style.setProperty('--mq-dur', dur.toFixed(1) + 's');
+      }
+    }
+    lastY = y; lastT = performance.now();
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }, { passive: true });
+  frame();
+
+  /* ---------- 4. medallion: pointer tilt, layered depth ---------- */
+  var media = $('.hero__media');
+  if (media && on && hoverFine) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
+    function tiltLoop() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      media.style.setProperty('--rx', (cy * -3.2).toFixed(2) + 'deg');
+      media.style.setProperty('--ry', (cx * 4.2).toFixed(2) + 'deg');
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(tiltLoop);
+      else run = false;
+    }
+    var heroEl = $('.hero');
+    heroEl.addEventListener('pointermove', function (e) {
+      var r = heroEl.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!run) { run = true; requestAnimationFrame(tiltLoop); }
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function () {
+      tx = 0; ty = 0;
+      if (!run) { run = true; requestAnimationFrame(tiltLoop); }
+    });
+  }
+
+  /* ---------- 5. pointer reward on cards ---------- */
+  if (on && hoverFine) {
+    $$('.work__card, .mini, .about__media, .about__list li').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        el.style.setProperty('--hy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      }, { passive: true });
+    });
+    /* magnetic pull on the nav button too */
+    var navCta = $('.nav__cta');
+    if (navCta) {
+      navCta.addEventListener('pointermove', function (e) {
+        var r = navCta.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * 0.14;
+        var yy = (e.clientY - r.top - r.height / 2) * 0.2;
+        navCta.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (yy - 2).toFixed(1) + 'px)';
+      });
+      navCta.addEventListener('pointerleave', function () { navCta.style.transform = ''; });
+    }
   }
 })();

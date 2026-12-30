@@ -504,6 +504,86 @@ a.mini:hover .mini__label{letter-spacing:.22em}
 /* scroll parallax targets */
 [data-par]{will-change:translate}
 
+/* ============================================================
+   MOTION LAYER — animation only. No colour, type, spacing or
+   layout values live in this block; everything here is a
+   transform / clip / opacity / transition on existing elements.
+   ============================================================ */
+
+/* --- 1. hero: staged entrance with mask sweeps --- */
+.hero .reveal{transition-delay:var(--sd,0ms)}
+.js .hero:not(.is-ready) .hero__title .line>span{opacity:0}
+.js .hero.is-ready .hero__title .line>span{animation:sweepUp 1.05s var(--ease-out) both}
+.js .hero.is-ready .hero__title .line:nth-child(2)>span{animation:sweepUp 1.05s var(--ease-out) .12s both,sheen 11s ease-in-out 1.9s infinite}
+@keyframes sweepUp{
+  from{clip-path:inset(0 0 108% 0);transform:translate3d(0,.18em,0)}
+  to{clip-path:inset(-16% -8% -16% -8%);transform:none}
+}
+/* the portrait lands after the copy: scale + a short 3D settle */
+.js .hero:not(.is-ready) .hero__media{opacity:0;transform:translate3d(0,26px,0) scale(.94)}
+.js .hero__media{transition:opacity .9s var(--ease-out),transform 1.15s var(--ease-out);transition-delay:.5s}
+.js .hero.is-ready .hero__media{opacity:1;transform:none}
+.js .hero:not(.is-ready) .chip{opacity:0;transform:translateY(10px)}
+.js .chip{transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.js .hero.is-ready .chip--top{transition-delay:.95s}
+.js .hero.is-ready .chip--bottom{transition-delay:1.1s}
+
+/* --- 2. headlines: per-line mask sweep, word by word where it is safe --- */
+.js .section__title .ln,.js .contact__title .ln{display:inline-block}
+.js .section__title .w,.js .contact__title .w{
+  display:inline-block;
+  clip-path:inset(-18% -8% -18% -8%);
+  transition:clip-path .95s var(--ease-out),transform .95s var(--ease-out),opacity .7s var(--ease-out);
+  transition-delay:calc(var(--i,0) * 70ms);
+}
+.js .section__title:not(.is-in) .w,.js .contact__title:not(.is-in) .w{
+  clip-path:inset(0 0 112% 0);transform:translate3d(0,.14em,0);
+}
+
+/* --- 3. scroll-linked depth: sections draw themselves in --- */
+.section{--sp:0;--spv:0}
+.section__head{transform:translate3d(0,calc(var(--spv) * -9px),0)}
+.about__media img,.work__media img{scale:calc(1 + var(--imgz,0))}
+.about__media,.work__media{will-change:scale}
+.hero__media{perspective:1100px}
+
+/* --- 4. medallion: pointer tilt + layered chips --- */
+.medallion{
+  transform:translate3d(calc(var(--px) * 16px),calc(var(--py) * 11px + var(--sy) * 1px),0)
+            scale(var(--sc)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+}
+.medallion picture{transform:translate3d(calc(var(--px) * -7px),calc(var(--py) * -5px),0)}
+.chip{transform:translate3d(calc(var(--px) * var(--chipk,10px)),calc(var(--py) * var(--chipk,10px) * .8),0)}
+.halo{transform:translate(-50%,calc(var(--py) * 24px)) scale(calc(var(--glow) + var(--px) * .02))}
+
+/* --- 5. pointer reward: light follows the cursor across cards --- */
+.work__card,.mini,.about__media,.about__list li,.contact__disc{position:relative;isolation:isolate}
+.work__card::before,.mini::before,.about__media::before,.about__list li::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(320px 320px at var(--hx,50%) var(--hy,50%),rgba(174,40,42,.16),transparent 66%);
+  opacity:0;transition:opacity .45s var(--ease);
+}
+.work__card:hover::before,.mini:hover::before,.about__media:hover::before,.about__list li:hover::before{opacity:1}
+.work__media,.work__body,.mini>*{position:relative;z-index:2}
+
+/* --- 6. press states: everything answers a click --- */
+.btn:active{transform:translateY(0) scale(.972);transition-duration:.12s}
+.btn--solid:active{box-shadow:0 10px 26px -20px rgba(174,40,42,.9)}
+.mini:active,.about__list li:active{transform:translateY(-1px) scale(.985);transition-duration:.12s}
+.work__card:active{translate:0 -2px;transition-duration:.12s}
+.about__media:active,.contact__disc:active{translate:0 -2px;transition-duration:.12s}
+
+/* --- 7. nav reacts to scroll direction --- */
+.nav{will-change:transform}
+.nav.is-hidden{transform:translateY(-118%)}
+
+/* --- 8. marquee speeds up with the scroll --- */
+.marquee__track{animation-duration:var(--mq-dur,38s)}
+
+/* --- 10. counters settle --- */
+.num.is-done{animation:numPop .8s var(--ease-out)}
+@keyframes numTick{0%{opacity:.4;transform:translateY(-.18em)}100%{opacity:1;transform:none}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
   /* hero: the name leads, the portrait sits under it instead of owning the screen */
@@ -597,3 +677,15 @@ a.mini:hover .mini__label{letter-spacing:.22em}
 
 /* keep gradient-clipped glyph ink inside its background box (Arabic descenders) */
 
+
+/* ---------- reduced motion: everything above switches off ---------- */
+@media (prefers-reduced-motion:reduce){
+  .js .hero__title .line>span,.js .hero.is-ready .hero__title .line:nth-child(2)>span{animation:none!important;opacity:1!important;clip-path:none!important}
+  .js .hero__media,.js .hero.is-ready .hero__media,.js .hero .chip{opacity:1!important;transform:none!important;transition:none!important}
+  .js .section__title .w,.js .contact__title .w{clip-path:none!important;transform:none!important;transition:none!important}
+  .medallion,.medallion picture,.chip,.halo,.section__head{transform:none!important;scale:none!important}
+  .about__media img,.work__media img{scale:none!important}
+  .nav.is-hidden{transform:none!important}
+  .work__card::before,.mini::before,.about__media::before,.about__list li::before{opacity:0!important}
+  .btn:active,.mini:active,.work__card:active,.about__media:active,.contact__disc:active{transform:none!important;translate:none!important}
+}
