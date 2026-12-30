@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد عبد الفتاح — إعلامي | القاهرة</title>
 <meta name="description" content="محمد عبد الفتاح، إعلامي في القاهرة. تقارير على شاشة قناة النيل الإخبارية، وصور من يومياته في القاهرة.">
-<meta name="theme-color" content="#f7f4ed">
+<meta name="theme-color" content="#f8f3ea">
 <meta property="og:title" content="محمد عبد الفتاح — إعلامي">
 <meta property="og:description" content="تقارير وصور من قلب القاهرة.">
-<meta property="og:image" content="images/hero-portrait.png">
+<meta property="og:image" content="images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ed'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%236f7cae' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f3ea'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ae282a' stroke-width='4'/%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -86,7 +88,7 @@
 
         <p class="hero__lead reveal">
           تقارير على الشاشة، وصور من قلب القاهرة.
-          من الجامع الأزهر لمعرض الكتاب، ومن ضوضاء المدينة لهدوء الصحرا.
+          من الجامع الأزهر لمعرض الكتاب، ومن ضوضاء المدينة لهدوء الصحراء.
         </p>
 
         <div class="hero__actions reveal">
@@ -105,12 +107,12 @@
 
       <div class="hero__media reveal" data-float>
         <span class="halo" aria-hidden="true"></span>
-        <span class="halo halo--2" aria-hidden="true"></span>
-        <picture>
-          <source srcset="images/hero-portrait.webp" type="image/webp">
-          <img class="cutout" src="images/hero-portrait.png" alt="محمد عبد الفتاح واقفًا في شارع القاهرة، بقميص كتان أبيض" width="640" height="2226">
-        </picture>
-        <span class="orbit" aria-hidden="true"></span>
+        <div class="medallion">
+          <picture>
+            <source srcset="images/hero-bust.webp" type="image/webp">
+            <img class="hero__photo" src="images/hero-bust.png" alt="محمد عبد الفتاح، بورتريه من معرض القاهرة الدولي للكتاب" width="1022" height="1200">
+          </picture>
+        </div>
         <div class="chip chip--top">
           <span class="chip__dot" aria-hidden="true"></span>
           Nile News TV
@@ -154,7 +156,7 @@
         </p>
         <p class="reveal">
           الحساب مش بورتفوليو مصمم، هو أرشيف حقيقي: الجامع الأزهر الشريف، معرض القاهرة الدولي للكتاب،
-          الصحرا والبحر، وليالي القاهرة اللي مابتخلصش. الموقع ده جمع الصور دي في مكان واحد.
+          الصحراء والبحر، وليالي القاهرة اللي مابتخلصش. الموقع ده جمع الصور دي في مكان واحد.
         </p>
 
         <ul class="about__list">
@@ -180,7 +182,7 @@
 
     <article class="work__card reveal" data-tilt>
       <div class="work__media">
-        <img src="images/work-report.jpg" alt="محمد عبد الفتاح حاملًا ميكروفون قناة النيل الإخبارية" width="361" height="640" loading="lazy">
+        <img src="images/work-report.jpg" alt="محمد عبد الفتاح حاملًا ميكروفون قناة النيل الإخبارية" width="722" height="536" loading="lazy">
         <span class="work__play" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </span>
@@ -291,7 +293,7 @@
     <div class="contact__inner">
       <div class="contact__text">
         <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> تواصل</p>
-        <h2 class="contact__title reveal">كلمه<br>من هنا</h2>
+        <h2 class="contact__title reveal">كلّمه<br>من هنا</h2>
 
         <div class="contact__actions reveal">
           <a class="btn btn--solid btn--lg magnet" href="https://www.instagram.com/mohamed_naser54/" target="_blank" rel="noopener">
@@ -308,7 +310,7 @@
       </div>
 
       <div class="contact__avatar reveal" aria-hidden="true">
-        <img src="images/avatar.jpg" alt="" width="320" height="320" loading="lazy">
+        <img src="images/avatar.jpg" alt="" width="480" height="480" loading="lazy">
       </div>
     </div>
   </section>
@@ -329,7 +331,7 @@
   <button class="lightbox__close" id="lbClose" aria-label="إغلاق">✕</button>
   <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="الصورة السابقة">‹</button>
   <figure class="lightbox__fig">
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>
   <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="الصورة التالية">›</button>

@@ -238,7 +238,7 @@
       if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.warm ? 'rgba(199,154,99,.5)' : 'rgba(111,124,174,.45)';
+      ctx.fillStyle = p.warm ? 'rgba(176,124,72,.5)' : 'rgba(174,40,42,.45)';
       ctx.fill();
     }
     for (var a = 0; a < pts.length; a++) {
@@ -249,7 +249,7 @@
           ctx.beginPath();
           ctx.moveTo(pts[a].x, pts[a].y);
           ctx.lineTo(pts[b].x, pts[b].y);
-          ctx.strokeStyle = 'rgba(111,124,174,' + (0.16 * (1 - d2 / 15000)).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(174,40,42,' + (0.16 * (1 - d2 / 15000)).toFixed(3) + ')';
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
