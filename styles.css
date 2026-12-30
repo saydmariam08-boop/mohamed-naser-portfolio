@@ -510,6 +510,20 @@ a.mini:hover .mini__label{letter-spacing:.22em}
    transform / clip / opacity / transition on existing elements.
    ============================================================ */
 
+/* --- 0. directional arrivals: every block slides in from alternating sides --- */
+.js .reveal{
+  opacity:0;
+  transform:translate3d(calc(var(--dir,1) * var(--mvd,76px)),var(--mvy,30px),0);
+  transition:opacity .72s var(--ease-out),transform .9s var(--ease-out),filter .6s var(--ease-out);
+  transition-delay:var(--sd,0ms);
+}
+.js .reveal:not(.is-in){will-change:transform,opacity}
+.js .reveal{filter:blur(7px)}
+.js .reveal.is-in{opacity:1;transform:none;filter:blur(0);will-change:auto}
+.js .reveal:not(.is-in)[data-rev]{transform:translate3d(calc(var(--dir,1) * var(--mvd,76px)),var(--mvy,30px),0)}
+@media (min-width:900px){.js .reveal{--mvd:104px;--mvy:34px}}
+@media (max-width:899px){.js .reveal{filter:none}}
+
 /* --- 1. hero: staged entrance with mask sweeps --- */
 .hero .reveal{transition-delay:var(--sd,0ms)}
 .js .hero:not(.is-ready) .hero__title .line>span{opacity:0}
@@ -520,7 +534,7 @@ a.mini:hover .mini__label{letter-spacing:.22em}
   to{clip-path:inset(-16% -8% -16% -8%);transform:none}
 }
 /* the portrait lands after the copy: scale + a short 3D settle */
-.js .hero:not(.is-ready) .hero__media{opacity:0;transform:translate3d(0,26px,0) scale(.94)}
+.js .hero:not(.is-ready) .hero__media{opacity:0;transform:translate3d(calc(var(--dir,-1) * 110px),26px,0) scale(.94)}
 .js .hero__media{transition:opacity .9s var(--ease-out),transform 1.15s var(--ease-out);transition-delay:.5s}
 .js .hero.is-ready .hero__media{opacity:1;transform:none}
 .js .hero:not(.is-ready) .chip{opacity:0;transform:translateY(10px)}
@@ -678,11 +692,33 @@ a.mini:hover .mini__label{letter-spacing:.22em}
 /* keep gradient-clipped glyph ink inside its background box (Arabic descenders) */
 
 
-/* ---------- reduced motion: everything above switches off ---------- */
+/* ---------- reduced motion: a lighter version, not a dead page ---------- */
+/* travel shrinks, parallax / tilt / pointer light / marquee speed go away,
+   but content still slides and fades in. */
 @media (prefers-reduced-motion:reduce){
-  .js .hero__title .line>span,.js .hero.is-ready .hero__title .line:nth-child(2)>span{animation:none!important;opacity:1!important;clip-path:none!important}
-  .js .hero__media,.js .hero.is-ready .hero__media,.js .hero .chip{opacity:1!important;transform:none!important;transition:none!important}
-  .js .section__title .w,.js .contact__title .w{clip-path:none!important;transform:none!important;transition:none!important}
+  .js .reveal{
+    opacity:0!important;
+    transform:translate3d(calc(var(--dir,1) * 26px),16px,0)!important;
+    filter:none!important;
+    transition:opacity .45s var(--ease-out),transform .52s var(--ease-out)!important;
+    transition-delay:var(--sd,0ms)!important;
+  }
+  .js .reveal.is-in{opacity:1!important;transform:none!important}
+  .js .hero:not(.is-ready) .hero__media{opacity:0!important;transform:translate3d(calc(var(--dir,-1) * 22px),12px,0)!important;transition:none!important}
+  .js .hero.is-ready .hero__media{
+    opacity:1!important;transform:none!important;
+    transition:opacity .45s var(--ease-out),transform .5s var(--ease-out)!important;
+    transition-delay:var(--sd,0ms)!important;
+  }
+  .js .hero:not(.is-ready) .hero__title .line>span{opacity:0!important;transform:translate3d(0,22px,0)!important}
+  .js .hero.is-ready .hero__title .line>span{
+    animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important;
+    transition:opacity .45s var(--ease-out),transform .5s var(--ease-out)!important;
+    transition-delay:var(--sd,0ms)!important;
+  }
+  .js .hero:not(.is-ready) .chip{opacity:0!important}
+  .js .hero.is-ready .chip{opacity:1!important;transform:none!important}
+  .js .section__title .w,.js .contact__title .w{clip-path:none!important;transform:none!important;opacity:1!important;transition:none!important}
   .medallion,.medallion picture,.chip,.halo,.section__head{transform:none!important;scale:none!important}
   .about__media img,.work__media img{scale:none!important}
   .nav.is-hidden{transform:none!important}

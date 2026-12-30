@@ -41,9 +41,14 @@
     });
   });
 
-  /* safety net: anything still hidden after 2.5s shows up */
+  /* safety net: only what is already on screen shows up, so below-the-fold
+     blocks keep animating when the visitor scrolls to them */
   window.setTimeout(function () {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    var vh = window.innerHeight;
+    revealEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) el.classList.add('is-in');
+    });
   }, 2500);
 
   /* ---------- progress bar ---------- */
@@ -459,17 +464,33 @@
     var n = $('#nav'); if (n) n.classList.remove('is-hidden');
   }
 
-  /* ---------- 1. staged hero entrance ---------- */
+  /* ---------- 1. directional arrivals: hero choreography, then every
+     section block alternating right / left as it comes into view ---------- */
   var hero = $('.hero');
-  if (hero) {
-    var staged = $$('.hero .reveal');
-    var order = ['eyebrow', 'hero__title', 'hero__role', 'hero__lead', 'hero__actions', 'hero__facts'];
-    var delays = [140, 0, 430, 500, 590, 680];
-    staged.forEach(function (el) {
-      var key = order.filter(function (k) { return el.classList.contains(k); })[0];
-      var d = delays[order.indexOf(key)];
-      el.style.setProperty('--sd', (key ? d : 520) + 'ms');
+  var heroDelay = { eyebrow: 90, hero__media: 260, hero__role: 430, hero__lead: 510, hero__actions: 600, hero__facts: 690 };
+
+  function placeArrivals() {
+    $$('.hero, .section').forEach(function (sec) {
+      $$('.reveal', sec).forEach(function (el, i) {
+        if (el.dataset.mvdir) return;
+        el.dataset.mvdir = '1';
+        var key = Object.keys(heroDelay).filter(function (k) { return el.classList.contains(k); })[0];
+        el.style.setProperty('--dir', key === 'hero__media' ? -1 : (i % 2 === 0 ? 1 : -1));
+        el.style.setProperty('--sd', (key ? heroDelay[key] : Math.min(i * 90, 450)) + 'ms');
+      });
     });
+    if (hero) {
+      $$('.hero__title .line>span', hero).forEach(function (sp, i) {
+        sp.style.setProperty('--sd', (i * 120) + 'ms');
+      });
+      $$('.hero .chip', hero).forEach(function (c, i) {
+        c.style.setProperty('--sd', (950 + i * 150) + 'ms');
+      });
+    }
+  }
+  placeArrivals();
+
+  if (hero) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { hero.classList.add('is-ready'); });
     });
@@ -502,9 +523,24 @@
     el.dataset.wordsDone = '1';
   });
 
+  /* ---------- 2b. catch-up: a fast flick can jump past a block before the
+     observer sees it, so anything that has entered the viewport gets revealed ---------- */
+  var pending = $$('.reveal').filter(function (el) { return !el.classList.contains('is-in'); });
+  function catchUp() {
+    if (!pending.length) return;
+    var vh = window.innerHeight, rest = [];
+    pending.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.94) el.classList.add('is-in');
+      else rest.push(el);
+    });
+    pending = rest;
+  }
+  catchUp();
+
   /* ---------- 3. scroll-linked depth ---------- */
   var secs = $$('.section');
   var nav = $('#nav');
+  var media = $('.hero__media');
   var lastY = window.scrollY || 0, lastT = performance.now(), navHidden = false;
   var track = $('#marquee');
   var ticking = false;
@@ -529,6 +565,12 @@
         else if (dy > 6 && !navHidden) { nav.classList.add('is-hidden'); navHidden = true; }
         else if (dy < -6 && navHidden) { nav.classList.remove('is-hidden'); navHidden = false; }
       }
+      /* touch screens have no pointer: give the portrait depth from the scroll */
+      if (media && !hoverFine && y < vh * 1.4) {
+        var hp = clamp(y / vh, 0, 1);
+        media.style.setProperty('--rx', (hp * 5).toFixed(2) + 'deg');
+        media.style.setProperty('--ry', (hp * -4).toFixed(2) + 'deg');
+      }
       /* marquee picks up speed with the scroll */
       if (track) {
         var now = performance.now();
@@ -537,6 +579,7 @@
         track.style.setProperty('--mq-dur', dur.toFixed(1) + 's');
       }
     }
+    catchUp();
     lastY = y; lastT = performance.now();
   }
   window.addEventListener('scroll', function () {
@@ -545,7 +588,6 @@
   frame();
 
   /* ---------- 4. medallion: pointer tilt, layered depth ---------- */
-  var media = $('.hero__media');
   if (media && on && hoverFine) {
     var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
     function tiltLoop() {
