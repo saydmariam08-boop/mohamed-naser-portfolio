@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد عبد الفتاح — إعلامي | القاهرة</title>
 <meta name="description" content="محمد عبد الفتاح، إعلامي في القاهرة. تقارير على شاشة قناة النيل الإخبارية، وصور من يومياته في القاهرة.">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#080c15">
 <meta property="og:title" content="محمد عبد الفتاح — إعلامي">
 <meta property="og:description" content="تقارير وصور من قلب القاهرة.">
-<meta property="og:image" content="images/portrait-nile.jpg">
+<meta property="og:image" content="images/hero-cutout.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23d8b26a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c15'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23a9b6e0' stroke-width='4'/%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -57,6 +57,7 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="top">
     <div class="hero__bg" aria-hidden="true">
+      <canvas id="field"></canvas>
       <span class="blob blob--a"></span>
       <span class="blob blob--b"></span>
       <span class="blob blob--c"></span>
@@ -89,11 +90,11 @@
         </p>
 
         <div class="hero__actions reveal">
-          <a class="btn btn--solid" href="#work">
+          <a class="btn btn--solid magnet" href="#work">
             شوف أعماله
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#gallery">اللقطات</a>
+          <a class="btn btn--ghost magnet" href="#gallery">اللقطات</a>
         </div>
 
         <ul class="hero__facts reveal">
@@ -102,11 +103,10 @@
         </ul>
       </div>
 
-      <div class="hero__media reveal">
-        <div class="frame" data-parallax="0.08">
-          <img src="images/portrait-nile.jpg" alt="محمد عبد الفتاح بجوار النيل في القاهرة ليلاً" width="1050" height="1400">
-          <span class="frame__glow" aria-hidden="true"></span>
-        </div>
+      <div class="hero__media reveal" data-float>
+        <span class="halo" aria-hidden="true"></span>
+        <span class="halo halo--2" aria-hidden="true"></span>
+        <img class="cutout" src="images/hero-cutout.png" alt="محمد عبد الفتاح" width="698" height="1205">
         <span class="orbit" aria-hidden="true"></span>
         <div class="chip chip--top">
           <span class="chip__dot" aria-hidden="true"></span>
@@ -128,7 +128,7 @@
 
   <!-- ===================== MARQUEE ===================== -->
   <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
+    <div class="marquee__track" id="marquee">
       <span>تقارير</span><i>◆</i><span>محتوى مرئي</span><i>◆</i><span>صورة</span><i>◆</i><span>النيل الإخبارية</span><i>◆</i><span>القاهرة</span><i>◆</i>
       <span>تقارير</span><i>◆</i><span>محتوى مرئي</span><i>◆</i><span>صورة</span><i>◆</i><span>النيل الإخبارية</span><i>◆</i><span>القاهرة</span><i>◆</i>
       <span>تقارير</span><i>◆</i><span>محتوى مرئي</span><i>◆</i><span>صورة</span><i>◆</i><span>النيل الإخبارية</span><i>◆</i><span>القاهرة</span><i>◆</i>
@@ -143,7 +143,7 @@
     </div>
 
     <div class="about__grid">
-      <div class="about__text">
+      <div class="about__text" data-stagger>
         <p class="reveal">
           محمد عبد الفتاح، إعلامي مصري مقيم في القاهرة. اشتغل على تقارير ظهرت على شاشة
           <strong>قناة النيل الإخبارية</strong>، وبيعرض على حسابه في إنستجرام جانب تاني من عينه:
@@ -161,7 +161,7 @@
         </ul>
       </div>
 
-      <div class="about__media reveal">
+      <div class="about__media reveal" data-tilt>
         <img src="images/photo-azhar.jpg" alt="محمد عبد الفتاح داخل الجامع الأزهر الشريف" width="900" height="1200" loading="lazy">
         <span class="about__caption">الجامع الأزهر الشريف</span>
       </div>
@@ -175,7 +175,7 @@
       <h2 class="section__title reveal">على شاشة<br>النيل الإخبارية</h2>
     </div>
 
-    <article class="work__card reveal">
+    <article class="work__card reveal" data-tilt>
       <div class="work__media">
         <img src="images/work-report.jpg" alt="محمد عبد الفتاح حاملًا ميكروفون قناة النيل الإخبارية" width="361" height="640" loading="lazy">
         <span class="work__play" aria-hidden="true">
@@ -195,14 +195,14 @@
           <span class="work__dot" aria-hidden="true"></span>
           <span>٢٠٢٦</span>
         </div>
-        <a class="btn btn--solid btn--sm" href="https://www.threads.com/@mohamed_naser54/post/DYSptnijOIs" target="_blank" rel="noopener">
+        <a class="btn btn--solid btn--sm magnet" href="https://www.threads.com/@mohamed_naser54/post/DYSptnijOIs" target="_blank" rel="noopener">
           شوف المنشور الأصلي
           <svg class="ico-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       </div>
     </article>
 
-    <div class="work__strip">
+    <div class="work__strip" data-stagger>
       <a class="mini reveal" href="https://www.instagram.com/mohamed_naser54/" target="_blank" rel="noopener">
         <span class="mini__label">إنستجرام</span>
         <strong dir="ltr">@mohamed_naser54</strong>
@@ -240,43 +240,43 @@
       <p class="section__note reveal">صور من حسابه العام على إنستجرام وثريدز. دوس على أي صورة تكبر.</p>
     </div>
 
-    <div class="grid" id="grid">
-      <button class="tile tile--tall reveal" data-src="images/portrait-night.jpg" data-cap="ليلة في المدينة">
+    <div class="grid" id="grid" data-stagger>
+      <button class="tile reveal" data-src="images/portrait-night.jpg" data-cap="ليلة في المدينة" data-tilt>
         <img src="images/portrait-night.jpg" alt="محمد عبد الفتاح واقفًا في شارع مضاء ليلاً" width="1050" height="1400" loading="lazy">
         <span class="tile__cap">ليلة في المدينة</span>
       </button>
 
-      <button class="tile reveal" data-src="images/photo-bookfair.jpg" data-cap="معرض القاهرة الدولي للكتاب">
+      <button class="tile reveal" data-src="images/photo-bookfair.jpg" data-cap="معرض القاهرة الدولي للكتاب" data-tilt>
         <img src="images/photo-bookfair.jpg" alt="محمد عبد الفتاح في معرض القاهرة الدولي للكتاب" width="909" height="1200" loading="lazy">
         <span class="tile__cap">معرض الكتاب</span>
       </button>
 
-      <button class="tile reveal" data-src="images/photo-desert.jpg" data-cap="الصحرا بالليل">
+      <button class="tile reveal" data-src="images/photo-desert.jpg" data-cap="الصحرا بالليل" data-tilt>
         <img src="images/photo-desert.jpg" alt="محمد عبد الفتاح في الصحراء ليلاً" width="900" height="1200" loading="lazy">
         <span class="tile__cap">الصحرا بالليل</span>
       </button>
 
-      <button class="tile tile--wide reveal" data-src="images/photo-lake.jpg" data-cap="مياه في نص الصحرا">
+      <button class="tile reveal" data-src="images/photo-lake.jpg" data-cap="مياه في نص الصحرا" data-tilt>
         <img src="images/photo-lake.jpg" alt="بحيرة فيروزية وسط الصحراء البيضاء" width="892" height="498" loading="lazy">
         <span class="tile__cap">مياه في نص الصحرا</span>
       </button>
 
-      <button class="tile reveal" data-src="images/photo-cafe.jpg" data-cap="قهوة القاهرة">
+      <button class="tile reveal" data-src="images/photo-cafe.jpg" data-cap="قهوة القاهرة" data-tilt>
         <img src="images/photo-cafe.jpg" alt="محمد عبد الفتاح جالسًا في مقهى" width="804" height="1072" loading="lazy">
         <span class="tile__cap">قهوة القاهرة</span>
       </button>
 
-      <button class="tile tile--tall reveal" data-src="images/photo-car.jpg" data-cap="في الطريق">
+      <button class="tile reveal" data-src="images/photo-car.jpg" data-cap="في الطريق" data-tilt>
         <img src="images/photo-car.jpg" alt="محمد عبد الفتاح داخل سيارة" width="900" height="1200" loading="lazy">
         <span class="tile__cap">في الطريق</span>
       </button>
 
-      <button class="tile reveal" data-src="images/photo-azhar.jpg" data-cap="الجامع الأزهر الشريف">
+      <button class="tile reveal" data-src="images/photo-azhar.jpg" data-cap="الجامع الأزهر الشريف" data-tilt>
         <img src="images/photo-azhar.jpg" alt="محمد عبد الفتاح داخل الجامع الأزهر" width="900" height="1200" loading="lazy">
         <span class="tile__cap">الجامع الأزهر</span>
       </button>
 
-      <button class="tile reveal" data-src="images/portrait-nile.jpg" data-cap="النيل بالليل">
+      <button class="tile reveal" data-src="images/portrait-nile.jpg" data-cap="النيل بالليل" data-tilt>
         <img src="images/portrait-nile.jpg" alt="محمد عبد الفتاح بجوار النيل ليلاً" width="1050" height="1400" loading="lazy">
         <span class="tile__cap">النيل بالليل</span>
       </button>
@@ -291,11 +291,11 @@
         <h2 class="contact__title reveal">كلمه<br>من هنا</h2>
 
         <div class="contact__actions reveal">
-          <a class="btn btn--solid btn--lg" href="https://www.instagram.com/mohamed_naser54/" target="_blank" rel="noopener">
+          <a class="btn btn--solid btn--lg magnet" href="https://www.instagram.com/mohamed_naser54/" target="_blank" rel="noopener">
             إنستجرام
             <svg class="ico-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a class="btn btn--ghost btn--lg" href="https://www.threads.com/@mohamed_naser54" target="_blank" rel="noopener">
+          <a class="btn btn--ghost btn--lg magnet" href="https://www.threads.com/@mohamed_naser54" target="_blank" rel="noopener">
             ثريدز
             <svg class="ico-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
